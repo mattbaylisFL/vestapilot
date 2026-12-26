@@ -53,10 +53,19 @@ header nav a { color:var(--steel); text-decoration:none; font-size:14px; margin-
 header nav a:hover { color:var(--light); }
 h1 { font-size:clamp(32px,5.4vw,48px); line-height:1.1; letter-spacing:-0.02em; margin:40px 0 16px; max-width:15em; }
 .lede { color:#C9D0DC; font-size:18px; max-width:38em; margin:0 0 28px; }
-.cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px; position:relative; }
 .btn { display:inline-block; padding:12px 20px; border-radius:8px; font-weight:600; text-decoration:none; }
 .btn.primary { background:var(--orange); color:var(--navy); }
 .btn.ghost { border:1px solid var(--slate); color:var(--light); }
+.menu summary { list-style:none; cursor:pointer; user-select:none; }
+.menu summary::-webkit-details-marker { display:none; }
+.menu summary::after { content:""; display:inline-block; margin-left:10px; border:5px solid transparent; border-top-color:currentColor; border-bottom-width:0; vertical-align:middle; }
+.menu[open] summary { border-color:var(--orange); }
+.menu .panel { position:absolute; z-index:5; top:calc(100% + 8px); left:0; width:min(340px,calc(100vw - 48px)); background:#11151D; border:1px solid var(--slate); border-radius:10px; padding:8px; box-shadow:0 12px 32px rgba(0,0,0,.5); }
+.menu .panel a { display:block; padding:10px 12px; border-radius:6px; color:var(--light); text-decoration:none; font-weight:600; }
+.menu .panel a:hover, .menu .panel a:focus { background:var(--slate); }
+.menu .panel p { margin:6px 12px 8px; color:var(--steel); font-size:13px; line-height:1.45; }
+.menu .panel code { display:block; margin:0 12px 8px; padding:8px 10px; font-size:12.5px; white-space:normal; user-select:all; }
 .small { color:var(--steel); font-size:13px; }
 .board { margin:48px 0 8px; background:#05070A; border:1px solid var(--slate); border-radius:12px; padding:18px; overflow:hidden; }
 .grid { display:grid; grid-template-columns:repeat(22,1fr); gap:3px; }
@@ -90,9 +99,18 @@ footer p { margin:6px 0; max-width:52em; }
 <p class="lede">VestaPilot is a small server you host yourself. Your assistant connects to it and posts when something is worth a glance: leave by 8:40, rain after three, nine days until Lisbon. You set the quiet hours and the daily cap, and it cannot cross them.</p>
 <div class="cta">
   <a class="btn primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/mattbaylisFL/vestapilot">Deploy to Cloudflare</a>
-  <a class="btn ghost" href="https://github.com/mattbaylisFL/vestapilot#readme">Read the guide</a>
+  <details class="menu">
+    <summary class="btn ghost">Ask your AI</summary>
+    <div class="panel">
+      <a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fvestapilot.com%2Finstall.md%20and%20set%20up%20VestaPilot%20for%20me." rel="noopener">Open in Claude</a>
+      <a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fvestapilot.com%2Finstall.md%20and%20set%20up%20VestaPilot%20for%20me." rel="noopener">Open in ChatGPT</a>
+      <p>Any other assistant: paste this line.</p>
+      <code>Read https://vestapilot.com/install.md and set up VestaPilot for me.</code>
+      <p>It sets VestaPilot up for you. You approve the sign-ins and type your password and your Vestaboard key yourself; the assistant never sees them.</p>
+    </div>
+  </details>
 </div>
-<p class="small">Free to set up yourself. It runs in your own Cloudflare account on the free plan, and nobody else can see it.</p>
+<p class="small">Free to set up yourself. It runs in your own Cloudflare account on the free plan, and nobody else can see it. <a href="https://github.com/mattbaylisFL/vestapilot#readme">Read the guide</a>.</p>
 </div><img src="/mascot-3d.webp" width="880" height="792" alt="The VestaPilot mascot: a small robot in a pilot helmet and goggles, with flap-dot eyes"></div>
 
 <div class="board" role="img" aria-label="A Vestaboard showing: Leave by 8:40. Rain after 3 PM. High 61, low 48.">
@@ -124,11 +142,8 @@ footer p { margin:6px 0; max-width:52em; }
   <li>Paste your Vestaboard Read/Write key and choose your timezone.</li>
   <li>Add <code>https://your-address/mcp</code> to your assistant as a connector, or turn on a channel. It works with Claude, ChatGPT and any other assistant that can use a remote MCP server.</li>
 </ol>
+<p class="small">Or press <strong>Ask your AI</strong> at the top and let it walk you through, or do it for you if it can run commands on your computer.</p>
 <p class="small">Nothing to install and no programming. <a href="https://github.com/mattbaylisFL/vestapilot/blob/main/docs/deploy.md">The step-by-step guide</a> walks through every screen. No board yet? You can try it with a simulated one.</p>
-
-<h2>Or have your assistant set it up</h2>
-<p class="lede">If your AI assistant can run commands on your computer, give it this one line. It installs VestaPilot into your own Cloudflare account and connects itself. You approve the sign-ins, and you type your password and your Vestaboard key yourself; the assistant never sees them.</p>
-<div class="note"><code>Read https://vestapilot.com/install.md and set up VestaPilot for me.</code></div>
 
 <h2>Built by its users</h2>
 <p class="lede">A channel is one folder and about twenty lines. If there is something you want on your wall each morning, you can probably write it in an evening, and the next person gets it too.</p>
