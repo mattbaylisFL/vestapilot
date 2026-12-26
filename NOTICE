@@ -1,0 +1,32 @@
+VestaPilot
+Copyright (c) 2026 Matt Baylis and the VestaPilot contributors
+
+This project is licensed under the PolyForm Noncommercial License 1.0.0.
+See LICENSE for the terms, or
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Required Notice: Copyright (c) 2026 Matt Baylis and the VestaPilot
+contributors (https://github.com/mattbaylisFL/vestapilot)
+
+Keep the "Required Notice" line above with any copy you pass on, as the
+license asks, and give the people you pass it to a copy of the license.
+
+Commercial use is not permitted under this license without a separate written
+grant from Matt Baylis, the copyright holder.
+Contributions are accepted under the terms in CLA.md.
+
+VestaPilot is an unofficial project. It is not affiliated with, endorsed by or
+supported by Vestaboard, Inc. "Vestaboard" is a trademark of Vestaboard, Inc.
+The license above grants no rights in the VestaPilot name or mark.
+
+Third-party material:
+
+  The deployed server has no runtime dependencies. The development tools
+  (TypeScript, Vitest, Wrangler, @cloudflare/workers-types) are installed from
+  npm under their own licenses and are not redistributed here.
+
+  The weather channel reads forecasts from Open-Meteo (https://open-meteo.com),
+  whose data is offered under CC BY 4.0 and whose free service is for
+  non-commercial use.
+
+  The quote channel uses short lines from works in the public domain.

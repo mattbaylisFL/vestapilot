@@ -1,0 +1,46 @@
+{
+  "name": "vestapilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A self-hosted server that lets an AI assistant post to your Vestaboard: fit solver, write arbiter and MCP tools on one Cloudflare Worker.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --var ALLOW_SIMULATED_BOARDS:true --var UPDATE_CHECK:false",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node test/e2e.mjs",
+    "check": "npm run typecheck && npm run channel:check && npm run test",
+    "channel:new": "node scripts/channels.mjs new",
+    "channel:gen": "node scripts/channels.mjs gen",
+    "channel:check": "node scripts/channels.mjs check",
+    "test:e2e:local": "bash scripts/e2e.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "ws": "^8.22.3"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_TOKEN": {
+        "description": "Make up a phrase and remember it. The setup page asks for it once, so nobody else can claim your new deployment before you do."
+      },
+      "ALLOW_SIMULATED_BOARDS": {
+        "description": "Leave this as `false`. Set it to `true` only to try VestaPilot without a real Vestaboard."
+      },
+      "INSTANCE": {
+        "description": "Where VestaPilot keeps your settings, your Vestaboard key and its history. Nothing to choose here."
+      },
+      "UPDATE_CHECK": {
+        "description": "Leave this as `true` to be told on your owner page when a newer version exists. It fetches one public file once a day and sends nothing about you. Set it to `false` to turn the check off."
+      }
+    }
+  }
+}

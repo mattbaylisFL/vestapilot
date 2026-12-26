@@ -1,0 +1,24 @@
+name: Channel idea
+description: Propose content the board could show on a schedule.
+labels: [channel]
+body:
+  - type: textarea
+    attributes:
+      label: What would it show
+      description: Write out an example of what would appear on the board.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Where the content comes from
+      description: The service or feed, whether it needs an account or key, and its terms for non-commercial use.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Would you build it
+      options:
+        - "Yes, I will open a pull request"
+        - "I would like someone else to"
+    validations:
+      required: true

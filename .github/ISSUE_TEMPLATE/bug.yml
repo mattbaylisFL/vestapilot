@@ -1,0 +1,27 @@
+name: Something is not working
+description: The server, the owner page, a channel or an assistant connection misbehaves.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How to see it
+      description: Steps, starting from a working deployment. Does it happen with a simulated board (`npm run dev`)?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Board
+      description: Flagship, Note, or simulated.
+  - type: input
+    attributes:
+      label: Assistant or client
+      description: For connection problems. For example Claude, ChatGPT, a command-line agent, or another MCP client.
+  - type: markdown
+    attributes:
+      value: Never paste your Vestaboard key, an access token or your deployment's address into an issue.

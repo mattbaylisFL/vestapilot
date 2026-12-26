@@ -1,0 +1,6 @@
+# Workers Static Assets uploads everything under assets.directory unless it is
+# listed here. Only the built site lives in public/, but these are cheap
+# insurance against a stray file becoming publicly readable.
+.DS_Store
+**/.DS_Store
+.assetsignore

@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker, one Durable Object, static assets. No database, no queue and
+  // no secret: `wrangler deploy` on a fresh Cloudflare account is the whole
+  // installation. There is deliberately no account id, route or custom domain
+  // here, so this deploys to whichever account you are signed in to.
+  "name": "vestapilot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  // webcrypto_modern_algorithms: the release notice is checked with ML-DSA-65.
+  "compatibility_flags": ["global_fetch_strictly_public", "webcrypto_modern_algorithms"],
+  // The Worker routes first and falls through to the static files itself.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": {
+    "bindings": [{ "name": "INSTANCE", "class_name": "Instance" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Instance"] }],
+  "observability": { "enabled": true },
+  "vars": {
+    // "true" lets the owner connect a simulated board instead of a real one.
+    // Local development turns it on in .dev.vars.
+    "ALLOW_SIMULATED_BOARDS": "false",
+    // Once a day the server looks for a newer version and tells the owner on
+    // the owner page. It fetches one public file and sends nothing about this
+    // deployment. "false" turns the check off.
+    "UPDATE_CHECK": "true"
+  }
+}

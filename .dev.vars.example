@@ -1,0 +1,6 @@
+# The Deploy to Cloudflare button reads this file and asks for each value.
+# Nothing here is used when you run `npm run dev`.
+
+# A phrase only you know. The first-run setup page asks for it, so nobody
+# else can claim your new deployment before you do. Leave it empty to skip.
+SETUP_TOKEN=

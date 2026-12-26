@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VestaPilot: let your AI assistant post to your Vestaboard</title>
+<meta name="description" content="A free server you host yourself that lets an AI assistant post to your Vestaboard, within the quiet hours and daily cap you set. Unofficial and non-commercial.">
+<link rel="canonical" href="https://vestapilot.com/">
+<link rel="icon" type="image/svg+xml" href="/mascot-small.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vestapilot.com/">
+<meta property="og:title" content="VestaPilot">
+<meta property="og:description" content="Let your AI assistant post to your Vestaboard. Free, self-hosted, and polite about it.">
+<meta property="og:image" content="https://vestapilot.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0E14">
+<style>
+:root { --navy:#0B0E14; --slate:#2B3342; --steel:#7A8599; --light:#E6E9EF; --orange:#FFB037; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--navy); color:var(--light); font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--orange); }
+.wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+header { display:flex; align-items:center; justify-content:space-between; padding:28px 0; }
+.mark { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:-0.01em; text-decoration:none; color:var(--light); }
+.mark img { width:36px; height:36px; }
+.hero { display:grid; grid-template-columns:1fr minmax(200px,320px); gap:32px; align-items:center; }
+.hero img { width:100%; height:auto; }
+@media (max-width:720px) { .hero { grid-template-columns:1fr; } .hero img { max-width:240px; order:-1; margin-top:16px; } }
+.mark b { color:var(--orange); }
+header nav a { color:var(--steel); text-decoration:none; font-size:14px; margin-left:20px; }
+header nav a:hover { color:var(--light); }
+h1 { font-size:clamp(32px,5.4vw,48px); line-height:1.1; letter-spacing:-0.02em; margin:40px 0 16px; max-width:15em; }
+.lede { color:#C9D0DC; font-size:18px; max-width:38em; margin:0 0 28px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+.btn { display:inline-block; padding:12px 20px; border-radius:8px; font-weight:600; text-decoration:none; }
+.btn.primary { background:var(--orange); color:var(--navy); }
+.btn.ghost { border:1px solid var(--slate); color:var(--light); }
+.small { color:var(--steel); font-size:13px; }
+.board { margin:48px 0 8px; background:#05070A; border:1px solid var(--slate); border-radius:12px; padding:18px; overflow:hidden; }
+.grid { display:grid; grid-template-columns:repeat(22,1fr); gap:3px; }
+.grid i { font-style:normal; aspect-ratio:3/4; background:#151A23; border-radius:2px; display:flex; align-items:center; justify-content:center; font:600 clamp(8px,2.2vw,20px)/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--light); }
+h2 { font-size:24px; letter-spacing:-0.01em; margin:64px 0 8px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:20px; }
+.card { background:#11151D; border:1px solid var(--slate); border-radius:12px; padding:20px; }
+.card h3 { margin:0 0 6px; font-size:16px; }
+.card p { margin:0; color:#C9D0DC; font-size:15px; }
+ol.steps { padding-left:20px; color:#C9D0DC; max-width:40em; }
+ol.steps li { margin:8px 0; }
+code { background:#11151D; border:1px solid var(--slate); border-radius:4px; padding:1px 6px; font:14px ui-monospace,SFMono-Regular,Menlo,monospace; }
+.note { border-left:3px solid var(--orange); background:#11151D; padding:16px 20px; border-radius:0 8px 8px 0; color:#C9D0DC; margin-top:24px; max-width:44em; }
+footer { margin:72px 0 40px; padding-top:24px; border-top:1px solid var(--slate); color:var(--steel); font-size:13px; }
+footer p { margin:6px 0; max-width:52em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="mark" href="/"><img src="/mascot-small.svg" alt=""><span>Vesta<b>Pilot</b></span></a>
+  <nav>
+    <a href="https://github.com/mattbaylisFL/vestapilot">GitHub</a>
+    <a href="https://github.com/mattbaylisFL/vestapilot/blob/main/docs/channels.md">Write a channel</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero"><div>
+<h1>Let your AI assistant post to your Vestaboard.</h1>
+<p class="lede">VestaPilot is a small server you host yourself. Your assistant connects to it and posts when something is worth a glance: leave by 8:40, rain after three, nine days until Lisbon. You set the quiet hours and the daily cap, and it cannot cross them.</p>
+<div class="cta">
+  <a class="btn primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/mattbaylisFL/vestapilot">Deploy to Cloudflare</a>
+  <a class="btn ghost" href="https://github.com/mattbaylisFL/vestapilot#readme">Read the guide</a>
+</div>
+<p class="small">Free to set up yourself. It runs in your own Cloudflare account on the free plan, and nobody else can see it.</p>
+</div><img src="/mascot-3d.webp" width="880" height="792" alt="The VestaPilot mascot: a small robot in a pilot helmet and goggles, with flap-dot eyes"></div>
+
+<div class="board" role="img" aria-label="A Vestaboard showing: Leave by 8:40. Rain after 3 PM. High 61, low 48.">
+<div class="grid" aria-hidden="true">
+<i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i>
+<i>&nbsp;</i><i>&nbsp;</i><i>L</i><i>E</i><i>A</i><i>V</i><i>E</i><i>&nbsp;</i><i>B</i><i>Y</i><i>&nbsp;</i><i>8</i><i>:</i><i>4</i><i>0</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i>
+<i>&nbsp;</i><i>&nbsp;</i><i>R</i><i>A</i><i>I</i><i>N</i><i>&nbsp;</i><i>A</i><i>F</i><i>T</i><i>E</i><i>R</i><i>&nbsp;</i><i>3</i><i>P</i><i>M</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i>
+<i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i>
+<i>&nbsp;</i><i>&nbsp;</i><i>H</i><i>I</i><i>G</i><i>H</i><i>&nbsp;</i><i>6</i><i>1</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>L</i><i>O</i><i>W</i><i>&nbsp;</i><i>4</i><i>8</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i>
+<i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i>
+</div>
+</div>
+<p class="small">An illustration of a message an assistant might post.</p>
+
+<h2>What it does</h2>
+<div class="cols">
+  <div class="card"><h3>Keeps your key to itself</h3><p>You paste your Vestaboard key into your own server once. Your assistant signs in through your browser and never sees it.</p></div>
+  <div class="card"><h3>Holds the line you set</h3><p>Quiet hours, a daily cap and a pause switch. A refusal is final, and your assistant is told why.</p></div>
+  <div class="card"><h3>Makes text fit</h3><p>Your assistant sends a headline and a few details. VestaPilot lays them out for a Flagship or a Note.</p></div>
+  <div class="card"><h3>Shares the wall</h3><p>If something else writes to your board, VestaPilot notices and steps back instead of fighting over it.</p></div>
+  <div class="card"><h3>Runs channels</h3><p>Weather, a countdown, your next calendar event, a quote. Small, scheduled, and switched on from one page.</p></div>
+  <div class="card"><h3>Stays small</h3><p>One Worker and one Durable Object. No database to set up, no script in its pages, no dependencies at run time.</p></div>
+</div>
+
+<h2>How to start</h2>
+<ol class="steps">
+  <li>Press <strong>Deploy to Cloudflare</strong> and sign in to Cloudflare and GitHub (both free). Make up a setup token when it asks.</li>
+  <li>Open your new address, enter the setup token and choose a password.</li>
+  <li>Paste your Vestaboard Read/Write key and choose your timezone.</li>
+  <li>Add <code>https://your-address/mcp</code> to your assistant as a connector, or turn on a channel. It works with Claude, ChatGPT and any other assistant that can use a remote MCP server.</li>
+</ol>
+<p class="small">Nothing to install and no programming. <a href="https://github.com/mattbaylisFL/vestapilot/blob/main/docs/deploy.md">The step-by-step guide</a> walks through every screen. No board yet? You can try it with a simulated one.</p>
+
+<h2>Built by its users</h2>
+<p class="lede">A channel is one folder and about twenty lines. If there is something you want on your wall each morning, you can probably write it in an evening, and the next person gets it too.</p>
+<div class="cta"><a class="btn ghost" href="https://github.com/mattbaylisFL/vestapilot/blob/main/docs/channels.md">How to write a channel</a></div>
+
+<div class="note">VestaPilot is an unofficial community project for personal use with your own board and your own key. It is not affiliated with, endorsed by or supported by Vestaboard, Inc. "Vestaboard" is a trademark of Vestaboard, Inc.</div>
+</main>
+
+<footer>
+  <p>Source-available under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>: free to use, change and share for any non-commercial purpose, as long as the license and its notice travel with it.</p>
+  <p>This page sets no cookies and loads nothing from anyone else. Questions and problems: <a href="https://github.com/mattbaylisFL/vestapilot/issues">open an issue</a>.</p>
+</footer>
+</div>
+</body>
+</html>

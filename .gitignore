@@ -1,0 +1,22 @@
+node_modules/
+.wrangler/
+.dev.vars
+dist/
+*.log
+
+# Credentials. Nothing of this shape should ever be committed. The Vestaboard
+# key is entered on the owner page and lives in the Durable Object, never on disk.
+*.pem
+*.p8
+*.key
+.env
+.env.*
+
+# macOS detritus. Atomic-save temp copies (.sb-*) are full-size duplicates
+# that a blanket `git add -A` will happily commit.
+.DS_Store
+**/.DS_Store
+*.sb-*
+
+# Operator credentials. Never committed.
+.secrets/
