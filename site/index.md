@@ -41,4 +41,6 @@ A channel is one folder and about twenty lines. See [how to write a channel](htt
 
 VestaPilot is an unofficial community project for personal use with your own board and your own key. It is not affiliated with, endorsed by or supported by Vestaboard, Inc. "Vestaboard" is a trademark of Vestaboard, Inc.
 
+Privacy: the web page counts visits with Google Analytics, without cookies, and not at all if your browser sends a Do Not Track or Global Privacy Control signal. The VestaPilot server you install has no analytics.
+
 Source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Questions: [Discussions](https://github.com/mattbaylisFL/vestapilot/discussions).
