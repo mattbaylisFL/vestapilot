@@ -121,5 +121,9 @@ to allow. Everything that posts to the board stays inside these.
 - **The board shows nothing.** Check that the key is the Read/Write key,
   not one of the other kinds of key, and that quiet hours are not in
   force right now.
-- **Stuck anywhere else.** Ask in the project's Discussions or open an
-  issue. Someone has probably hit the same thing.
+- **Stuck anywhere else.** Ask in the project's
+  [Discussions](https://github.com/mattbaylisFL/vestapilot/discussions). Someone has probably hit the same thing.
+- **Have an assistant do it.** If your AI assistant can run commands on
+  your computer, ask it to read https://vestapilot.com/install.md and set
+  VestaPilot up for you. You still type your password and your Vestaboard
+  key yourself.

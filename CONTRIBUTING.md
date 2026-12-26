@@ -9,6 +9,11 @@ the rules are short.
 2. Open a pull request and check the agreement box ([CLA.md](CLA.md)).
 3. A maintainer reviews it by hand. There is no bot, so allow a few days.
 
+## Questions and ideas
+
+Ask questions and float ideas in [Discussions](https://github.com/mattbaylisFL/vestapilot/discussions). Issues are for bugs
+and for channel proposals.
+
 ## What is easy to get merged
 
 - **A new channel.** One folder under `src/channels/`. See
@@ -18,7 +23,8 @@ the rules are short.
 
 ## What to talk about first
 
-Open an issue before writing code for any of these, because they may not fit.
+Start a [discussion](https://github.com/mattbaylisFL/vestapilot/discussions/categories/ideas) before writing code for any of
+these, because they may not fit.
 [docs/design.md](docs/design.md) explains the reasons behind each one:
 
 - Anything that adds a runtime dependency. The server has none, on purpose.

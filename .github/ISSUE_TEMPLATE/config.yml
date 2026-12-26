@@ -1,5 +1,11 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a question or get help
+    url: https://github.com/mattbaylisFL/vestapilot/discussions/categories/q-a
+    about: Questions about installing or using VestaPilot go in Discussions, not issues.
+  - name: Suggest an idea
+    url: https://github.com/mattbaylisFL/vestapilot/discussions/categories/ideas
+    about: Talk an idea through before it becomes an issue or a pull request.
   - name: Report a security problem
     url: https://github.com/mattbaylisFL/vestapilot/security/advisories/new
     about: Please report vulnerabilities privately, not as an issue.

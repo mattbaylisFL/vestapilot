@@ -1,0 +1,20 @@
+# VestaPilot
+
+> A free server you host yourself that lets an AI assistant post short messages to your own Vestaboard, within the quiet hours and daily cap you set. Unofficial, non-commercial, and not affiliated with Vestaboard, Inc.
+
+VestaPilot runs as one Cloudflare Worker in the owner's own Cloudflare account, on the free plan. It speaks MCP at `/mcp` and signs assistants in with OAuth. It works with Claude, ChatGPT and any other assistant that can use a remote MCP server. The owner's Vestaboard key stays inside their own deployment and is never given to an assistant.
+
+## For agents
+
+- [Set VestaPilot up for your user](https://vestapilot.com/install.md): step-by-step instructions written for an AI agent.
+- After it is installed, read `https://<the user's address>/skill.md` on their deployment. It explains what the board is for and how to post well.
+
+## For people
+
+- [This page as Markdown](https://vestapilot.com/index.md)
+- [Step-by-step install guide](https://github.com/mattbaylisFL/vestapilot/blob/main/docs/deploy.md)
+- [README](https://github.com/mattbaylisFL/vestapilot#readme): what it does, connecting an assistant, channels
+- [How it is built and why](https://github.com/mattbaylisFL/vestapilot/blob/main/docs/design.md)
+- [Write a channel](https://github.com/mattbaylisFL/vestapilot/blob/main/docs/channels.md)
+- [Questions and ideas](https://github.com/mattbaylisFL/vestapilot/discussions)
+- [License: PolyForm Noncommercial 1.0.0](https://github.com/mattbaylisFL/vestapilot/blob/main/LICENSE)

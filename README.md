@@ -217,8 +217,9 @@ walks a fresh local instance through its whole life with a simulated board.
 Channels, fixes and docs are all welcome. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) first, and [docs/design.md](docs/design.md)
 for why it is built this way; pull requests need the short
-agreement in [CLA.md](CLA.md). Security problems go through
-[private reporting](SECURITY.md), not issues.
+agreement in [CLA.md](CLA.md). Questions and ideas go in
+[Discussions](https://github.com/mattbaylisFL/vestapilot/discussions); issues are for bugs and channel proposals. Security
+problems go through [private reporting](SECURITY.md), not issues.
 
 ## License
 
