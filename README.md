@@ -39,6 +39,13 @@ and a free GitHub account. No programming, and nothing to install.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mattbaylisFL/vestapilot)
 
+No board yet?
+[![Get 15% off a Vestaboard](https://img.shields.io/badge/Vestaboard-Get%2015%25%20off-111827?style=for-the-badge)](https://www.vestaboard.com/referral-code?vbref=NGUYOD)
+<br>
+<sub>That is a referral link: you get 15% off your Vestaboard purchase, and
+the author of this project may get a referral reward. You can also
+[try VestaPilot on a simulated board](#try-it-without-a-board) without owning one.</sub>
+
 The button copies this project into your own accounts and sets everything
 up. It asks for one thing, a **setup token**: make up a phrase and remember
 it. When it finishes, open the address it gives you, enter that phrase and

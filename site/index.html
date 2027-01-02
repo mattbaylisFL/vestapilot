@@ -19,21 +19,27 @@
 <meta property="og:image" content="https://vestapilot.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0E14">
-<!-- Visit counting for this landing page only. No cookies: storage consent is
-     denied, so Google Analytics runs without them. Not loaded at all when the
-     browser sends Global Privacy Control or Do Not Track. -->
+<!-- Visit counting for this landing page only. It sends one page view to
+     Google Analytics and loads no Google script. No cookies and nothing
+     stored in the browser: each page view gets a random visitor number that
+     is thrown away afterwards. Nothing is sent when the browser sends Global
+     Privacy Control or Do Not Track. -->
 <script>
 (function () {
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-  gtag('js', new Date());
-  gtag('config', 'G-JV9SJ87N7Q');
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JV9SJ87N7Q';
-  document.head.appendChild(s);
+  if (!navigator.sendBeacon || !window.crypto) return;
+  var n = new Uint32Array(2);
+  crypto.getRandomValues(n);
+  var now = Math.floor(Date.now() / 1000);
+  var q = {
+    v: 2, tid: 'G-JV9SJ87N7Q', gcs: 'G101', npa: 1,
+    cid: n[0] + '.' + now, sid: now, sct: 1, seg: 1, _p: n[1], _s: 1, _fv: 1, _ss: 1,
+    en: 'page_view', dl: location.href, dr: document.referrer, dt: document.title,
+    ul: (navigator.language || '').toLowerCase(), sr: screen.width + 'x' + screen.height
+  };
+  var parts = [];
+  for (var k in q) parts.push(k + '=' + encodeURIComponent(q[k]));
+  navigator.sendBeacon('https://www.google-analytics.com/g/collect?' + parts.join('&'));
 })();
 </script>
 <style>
@@ -154,7 +160,7 @@ footer p { margin:6px 0; max-width:52em; }
 
 <footer>
   <p>Source-available under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>: free to use, change and share for any non-commercial purpose, as long as the license and its notice travel with it.</p>
-  <p id="privacy">Privacy: this page counts visits with Google Analytics. It sets no cookies and shows no ads, and it is not loaded at all if your browser sends a Do Not Track or Global Privacy Control signal. Google receives the page address and your IP address when it runs. The VestaPilot server you install has no analytics and reports nothing about you to anyone.</p>
+  <p id="privacy">Privacy: this page counts visits by sending one page view to Google Analytics. It sets no cookies, stores nothing in your browser, loads no Google script and shows no ads, and it sends nothing if your browser sends a Do Not Track or Global Privacy Control signal. Google receives the page address, the page you came from and your IP address when it runs. The VestaPilot server you install has no analytics and reports nothing about you to anyone.</p>
   <p>Questions: <a href="https://github.com/mattbaylisFL/vestapilot/discussions">ask in Discussions</a>. Problems: <a href="https://github.com/mattbaylisFL/vestapilot/issues">open an issue</a>.</p>
 </footer>
 </div>
